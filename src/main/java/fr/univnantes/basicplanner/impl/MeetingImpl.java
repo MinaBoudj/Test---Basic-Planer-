@@ -41,7 +41,7 @@ public class MeetingImpl implements Meeting {
             throw new IllegalArgumentException("Start time cannot be equal to end time.");
         }
 
-        if (title == null || title.isBlank()) {
+        if (title == null) {
             throw new IllegalArgumentException("Title cannot be null or empty.");
         }
 
