@@ -22,9 +22,9 @@ public class BasicPlannerImpl implements BasicPlanner {
      * Create an empty planner with no meetings.
      * Default constructor.
      */
-    public BasicPlannerImpl() {
+    public BasicPlannerImpl(Clock clock) {
         this.meetings = new ArrayList<>();
-        this.clock = new SystemClock();
+        this.clock = clock;
     }
 
     @Override

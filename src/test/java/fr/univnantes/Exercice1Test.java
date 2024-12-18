@@ -3,6 +3,7 @@ package fr.univnantes;
 import fr.univnantes.basicplanner.PlannerException;
 import fr.univnantes.basicplanner.impl.BasicPlannerImpl;
 import fr.univnantes.basicplanner.impl.MeetingImpl;
+import fr.univnantes.basicplanner.impl.SystemClock;
 import fr.univnantes.util.TimeManagement;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -119,7 +120,7 @@ public class Exercice1Test {
     @DisplayName("Test class BasicPlannerImpl")
     class BasicPlannerImplTest {
 
-        BasicPlannerImpl basicPlanner = new BasicPlannerImpl();
+        BasicPlannerImpl basicPlanner = new BasicPlannerImpl(new SystemClock());
         MeetingImpl meeting;
 
         @BeforeEach
@@ -175,8 +176,8 @@ public class Exercice1Test {
             }
 
             @Test
-            @DisplayName("test to move an inixesting meeting")
-            void testToMoveInexistingMeeting() {
+            @DisplayName("test to move an Existing meeting")
+            void testToMoveExistingMeeting() {
                 MeetingImpl meeting1 = new MeetingImpl(instant3, instant4, "M2");
 
                 assertThrows(PlannerException.class, () -> basicPlanner.moveMeeting(meeting1, instant1));
