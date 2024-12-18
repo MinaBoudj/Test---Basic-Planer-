@@ -60,7 +60,8 @@ public class MeetingImpl implements Meeting {
                 throw new IllegalArgumentException("Reminder duration cannot be smaller than 5 minutes.");
             }
             this.reminderDuration = reminderDuration;
-        }
+        }else
+            this.reminderDuration = null;
     }
 
     @Override

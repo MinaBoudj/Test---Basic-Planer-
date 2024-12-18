@@ -70,7 +70,7 @@ public class Exercice1Test {
                 meeting.setReminder(null);
 
                 //oracle
-                assertEquals(meeting.getReminderDuration(), duration);
+                assertNull(meeting.getReminderDuration());
             }
 
             @Test
